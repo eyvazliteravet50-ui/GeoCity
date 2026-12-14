@@ -1,0 +1,6 @@
+{
+  "name": "Həndəsə şəhəri – Gənc memar",
+  "description": "7–8-ci sinif şagirdləri üçün müstəvi fiqurları öyrədən interaktiv 3D şəhər qurma və həndəsə laboratoriyası veb-tətbiqi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

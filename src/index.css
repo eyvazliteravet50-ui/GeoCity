@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-math {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbars for modals and panels */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Confetti & Expressive Geo Robot Animations */
+@keyframes geoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes geoHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes geoWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-20deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes geoCheer {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.05);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.98);
+  }
+}
+
+@keyframes geoBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes geoTalk {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-geo-float {
+  animation: geoFloat 2.8s ease-in-out infinite;
+}
+
+.animate-geo-cheer {
+  animation: geoCheer 0.65s ease-in-out 2;
+}
+
+.animate-geo-head {
+  transform-origin: 50% 62%;
+  animation: geoHeadTilt 4.2s ease-in-out infinite;
+}
+
+.animate-geo-wave {
+  transform-origin: 80% 68%;
+  animation: geoWave 0.85s ease-in-out infinite;
+}
+
+.animate-geo-wave-left {
+  transform-origin: 20% 68%;
+  animation: geoWave 0.95s ease-in-out infinite reverse;
+}
+
+.animate-geo-blink {
+  transform-origin: 50% 43%;
+  animation: geoBlink 4.5s ease-in-out infinite;
+}
+
+.animate-geo-talk {
+  transform-origin: 50% 52%;
+  animation: geoTalk 0.24s ease-in-out infinite;
+}
+
+.reduced-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-geo-float,
+  .animate-geo-cheer,
+  .animate-geo-head,
+  .animate-geo-wave,
+  .animate-geo-wave-left,
+  .animate-geo-blink,
+  .animate-geo-talk {
+    animation: none !important;
+  }
+}
